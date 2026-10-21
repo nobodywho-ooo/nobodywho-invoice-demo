@@ -1,0 +1,40 @@
+{% for method_id, method in methods.items() %}
+  {% set local = method_id == "nobodywho" %}
+  <div class="comparison-column">
+  <article class="result-panel {{ 'local-panel' if local else 'cloud-panel' }}" id="panel-{{ method_id }}">
+    <header class="method-heading">
+      <a class="method-icon" href="{{ method.provider_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ method.provider_name }} website">
+        {% if local %}<img src="{{ method.logo }}" width="40" height="40" alt="{{ method.provider_name }}">{% else %}<span class="icon icon-anthropic" aria-hidden="true"></span>{% endif %}
+      </a>
+      <div class="method-title">
+        <span class="panel-index">{{ 'LOCAL / ON-DEVICE' if local else 'CLOUD / REMOTE' }}</span>
+        <h2>{{ 'On your computer' if local else 'In the cloud' }}</h2>
+        <a class="model-link" href="{{ method.model_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ method.model_name }} model{{ ' on Hugging Face' if local else ' on Anthropic' }}">
+          <span class="icon {{ 'icon-huggingface' if local else 'icon-claude' }}" aria-hidden="true"></span>{{ method.model_name }}<span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+    <div id="output-{{ method_id }}" class="method-output" aria-live="polite" aria-busy="false">
+      <div class="run-metrics">
+        <div class="timing"><span class="metric-label">Extraction time</span><strong class="ready-value">Ready.</strong><span class="timing-caption">{{ 'No internet needed' if local else 'Internet required' }}</span></div>
+        <div class="cost-row"><span>Fee / invoice</span><strong>{{ '$0' if local else 'Pay per use' }}</strong></div>
+      </div>
+      <div class="result-placeholder"><span class="placeholder-line"></span><span class="placeholder-line"></span><p>Extracted data will appear here.</p></div>
+    </div>
+    <footer class="method-footer"><span class="icon {{ 'icon-lock' if local else 'icon-cloud' }}" aria-hidden="true"></span>{{ 'Your data stays on this computer.' if local else 'Processed by an external provider.' }}</footer>
+  </article>
+  {% if local %}
+    <div class="takeaway privacy-takeaway">
+      <span class="takeaway-label">Your data stays yours</span>
+      <strong>Stays <span>right here.</span></strong>
+      <p>$0 API fees. Hardware and electricity excluded.</p>
+    </div>
+  {% else %}
+    <div class="takeaway cloud-takeaway">
+      <span class="takeaway-label">Every invoice leaves</span>
+      <strong>Pay <span>per call.</span></strong>
+      <p>Each invoice is uploaded to an external API and billed per request.</p>
+    </div>
+  {% endif %}
+  </div>
+{% endfor %}

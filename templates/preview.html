@@ -1,0 +1,22 @@
+<section id="document-preview" class="document-preview" aria-labelledby="invoice-heading">
+  <div class="source-heading">
+    <span class="icon icon-invoice" aria-hidden="true"></span>
+    <h2 id="invoice-heading">{{ document.name }}</h2>
+    <a href="{{ document.image_url }}" target="_blank" rel="noreferrer" class="icon-button" aria-label="Open full invoice" title="Open full invoice"><span class="icon icon-expand" aria-hidden="true"></span></a>
+  </div>
+  <a class="invoice-stage" href="{{ document.image_url }}" target="_blank" rel="noreferrer" aria-label="Enlarge {{ document.name }}">
+    <img src="{{ document.image_url }}" alt="{{ document.name }} used for both extractions" fetchpriority="high">
+  </a>
+  <button type="button" class="text-button expected-button" data-show-expected>View original data <span aria-hidden="true">↗</span></button>
+  <template id="expected-data">
+    <dl class="extracted-fields">
+      {% for field, value in ground_truth.items() %}
+        <div><dt>{{ field | replace("_", " ") }}</dt><dd>{{ 'Not verified' if value is none else value or 'Not present' }}</dd></div>
+      {% endfor %}
+    </dl>
+    <a class="dataset-link" href="{{ document.source }}" target="_blank" rel="noreferrer">View FATURA2 dataset record ↗</a>
+  </template>
+</section>
+{% if clear_results %}
+  <template id="fresh-results">{% include "result_slots.html" %}</template>
+{% endif %}

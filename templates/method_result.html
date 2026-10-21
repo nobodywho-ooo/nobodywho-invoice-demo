@@ -1,0 +1,22 @@
+{% if error %}
+  <div class="method-error" role="alert">
+    <span class="metric-label">Extraction unavailable</span>
+    <strong>Couldn't finish.</strong>
+    <p>{{ error }}</p>
+    <p>Run the comparison again to retry.</p>
+  </div>
+{% else %}
+  <div class="completed-result" data-method="{{ method_id }}" data-latency="{{ metadata.latency_seconds }}" data-price="{{ metadata.price_usd }}">
+    <div class="run-metrics">
+      <div class="timing"><span class="metric-label">Extraction time</span><strong>{{ "%.2f" | format(metadata.latency_seconds) }}<span class="time-unit">s</span></strong><span class="timing-caption">Extraction complete</span></div>
+      <div class="cost-row"><span>Fee / invoice</span><strong>${{ "0" if metadata.price_usd == 0 else "%.5f" | format(metadata.price_usd) }}</strong></div>
+    </div>
+    <h3 class="data-heading">Extracted invoice data</h3>
+    <dl class="result-fields">
+      {% for field, label in [('invoice_number', 'Invoice no.'), ('invoice_date', 'Invoice date'), ('due_date', 'Due date'), ('seller', 'Seller'), ('buyer_name', 'Buyer'), ('buyer_address', 'Address'), ('buyer_phone', 'Phone'), ('buyer_email', 'Email'), ('buyer_website', 'Website'), ('total', 'Total')] %}
+        {% set value = output.get(field) %}
+        <div class="field-{{ field }}"><dt>{{ label }}</dt><dd>{{ 'Not found' if value is none or value == '' else value }}</dd></div>
+      {% endfor %}
+    </dl>
+  </div>
+{% endif %}

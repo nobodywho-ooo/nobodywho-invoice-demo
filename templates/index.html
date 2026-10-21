@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare local and cloud AI on a real invoice. See the time, API cost, and where your data goes.">
+  <meta name="color-scheme" content="dark">
+  <title>nobodywho | Local vs. cloud</title>
+  <link rel="icon" href="/static/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/static/brand/favicon-32x32.png">
+  <link rel="preload" href="/static/fonts/InterTight-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/IBMPlexMono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+  <script src="{{ url_for('static', path='/demo.js') }}" defer></script>
+</head>
+<body>
+  <main class="slide">
+    <header class="masthead">
+      <a class="demo-name" href="/" aria-label="nobodywho demo home">nobodywho<span class="demo-label">Local vs. cloud</span></a>
+      <div class="presentation-tools">
+        <span>A live AI comparison</span>
+        <button id="fullscreen" class="icon-button" type="button" aria-label="Enter fullscreen" title="Fullscreen"><span class="icon icon-maximize" aria-hidden="true"></span></button>
+      </div>
+    </header>
+
+    <section class="intro" aria-labelledby="headline">
+      <div>
+        <h1 id="headline">AI. Without the <span>round trip.</span></h1>
+        <p>One invoice. Two ways to read it. See what changes when AI stays on your computer.</p>
+      </div>
+      <div class="run-controls">
+        <button id="run-all" class="primary-button" type="button"><span class="icon icon-play" aria-hidden="true"></span><span>Run comparison</span></button>
+        <button id="run-batch" class="text-button" type="button">Or run all {{ documents | length }} invoices <span aria-hidden="true">↗</span></button>
+        <button id="run-local" class="text-button" type="button">Run local only <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <div class="source-column">
+        {% with document=selected_document %}
+          {% include "preview.html" %}
+        {% endwith %}
+        <fieldset class="document-picker">
+          <legend>Choose an invoice</legend>
+          <div class="document-options">
+            {% for document in documents %}
+              <label class="document-option">
+                <input type="radio" name="document_id" value="{{ document.id }}" aria-label="{{ document.name }}" {% if loop.first %}checked{% endif %}>
+                <span>{{ "%02d" | format(loop.index) }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <div class="takeaway speed-takeaway">
+          <span class="takeaway-label">Less waiting</span>
+          <strong id="speed-comparison">Skip the trip.</strong>
+          <p id="speed-description">No upload. No cloud round trip.</p>
+        </div>
+      </div>
+      <section id="results" class="results" aria-label="Local and cloud comparison">
+        {% include "result_slots.html" %}
+      </section>
+    </div>
+
+    <footer class="slide-footer">
+      <p id="run-status" role="status">Ready when you are. Both models read the same invoice.</p>
+    </footer>
+  </main>
+
+  <dialog id="detail-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-heading"><h2 id="dialog-title">Invoice data</h2><button id="close-dialog" class="icon-button" type="button" aria-label="Close details"><span class="icon icon-close" aria-hidden="true"></span></button></div>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>

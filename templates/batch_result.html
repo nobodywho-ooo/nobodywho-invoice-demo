@@ -1,0 +1,24 @@
+<div class="completed-result batch-result" data-method="{{ method_id }}" data-latency="{{ metadata.latency_seconds }}" data-price="{{ metadata.price_usd }}">
+  <div class="run-metrics">
+    <div class="timing"><span class="metric-label">Batch time</span><strong>{{ "%.2f" | format(metadata.latency_seconds) }}<span class="time-unit">s</span></strong><span class="timing-caption">{{ metadata.completed_count }} of {{ results | length }} invoices complete</span></div>
+    <div class="cost-row"><span>Average fee / invoice</span><strong>${{ "0" if metadata.price_usd == 0 else "%.5f" | format(metadata.price_usd) }}</strong></div>
+  </div>
+  <h3 class="data-heading">Processed invoices</h3>
+  <div class="batch-results">
+    {% for result in results %}
+      {% if result.error %}
+        <div class="batch-item batch-error"><span>{{ result.document.name }}</span><strong>Couldn't finish</strong><p>{{ result.error }}</p></div>
+      {% else %}
+        <details class="batch-item">
+          <summary><span>{{ result.document.name }}</span><strong>{{ "%.2f" | format(result.metadata.latency_seconds) }}s</strong></summary>
+          <dl class="result-fields">
+            {% for field, label in [('invoice_number', 'Invoice no.'), ('invoice_date', 'Invoice date'), ('due_date', 'Due date'), ('seller', 'Seller'), ('buyer_name', 'Buyer'), ('buyer_address', 'Address'), ('buyer_phone', 'Phone'), ('buyer_email', 'Buyer email'), ('buyer_website', 'Website'), ('total', 'Total')] %}
+              {% set value = result.output.get(field) %}
+              <div class="field-{{ field }}"><dt>{{ label }}</dt><dd>{{ 'Not found' if value is none or value == '' else value }}</dd></div>
+            {% endfor %}
+          </dl>
+        </details>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>

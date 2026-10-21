@@ -1,0 +1,77 @@
+{
+  "invoice_016": {
+    "expected": {
+      "invoice_number": "INV97162162",
+      "invoice_date": "2020-11-06",
+      "due_date": "2020-06-23",
+      "seller": "Parker, Phillips and Thomas",
+      "buyer_name": "Isaiah Miller",
+      "buyer_address": "16994 Chelsea Roads, Tanyahaven, OH 87327 US",
+      "buyer_phone": "+(205)483-9513",
+      "buyer_email": "curtisramirez@example.com",
+      "buyer_website": "https://www.thornton.com/",
+      "total": "606.30 USD"
+    },
+    "source": "https://huggingface.co/datasets/mathieu1256/FATURA2-invoices/viewer/default/train?row=5733"
+  },
+  "invoice_006": {
+    "expected": {
+      "invoice_number": "INV/96-52/229",
+      "invoice_date": "2011-02-06",
+      "due_date": "2015-04-19",
+      "seller": "Murphy-Gallegos",
+      "buyer_name": "Sarah Brown",
+      "buyer_address": "2752 George Avenue, Lorraineshire, MI 87246 US",
+      "buyer_phone": "+(693)169-5144",
+      "buyer_email": "kaitlin56@example.net",
+      "buyer_website": "http://collins.info/",
+      "total": "986.17 USD"
+    },
+    "source": "https://huggingface.co/datasets/mathieu1256/FATURA2-invoices/viewer/default/train?row=2150"
+  },
+  "invoice_012": {
+    "expected": {
+      "invoice_number": "INV84959282",
+      "invoice_date": "2003-07-13",
+      "due_date": "2015-10-02",
+      "seller": "Duran, Morgan and Lopez",
+      "buyer_name": "Steven Padilla",
+      "buyer_address": "9539 Ashley Crescent, South Dawn, MD 75432 US",
+      "buyer_phone": "+(607)687-2368",
+      "buyer_email": "traci32@example.org",
+      "buyer_website": "http://www.mullen.com/",
+      "total": "755.36 EUR"
+    },
+    "source": "https://huggingface.co/datasets/mathieu1256/FATURA2-invoices/viewer/default/train?row=4300"
+  },
+  "invoice_019": {
+    "expected": {
+      "invoice_number": "INV92184816",
+      "invoice_date": "1993-07-07",
+      "due_date": "2000-03-11",
+      "seller": "Morton-Leach",
+      "buyer_name": "Hayley Smith",
+      "buyer_address": "503 Michael Grove Suite 564, Lake Nicholasburgh, NV 78700 US",
+      "buyer_phone": "+(047)545-3940",
+      "buyer_email": "lmcdonald@example.net",
+      "buyer_website": "https://www.hamilton.com/",
+      "total": "573.22 USD"
+    },
+    "source": "https://huggingface.co/datasets/mathieu1256/FATURA2-invoices/viewer/default/train?row=6808"
+  },
+  "invoice_018": {
+    "expected": {
+      "invoice_number": "6079-609",
+      "invoice_date": "2005-08-07",
+      "due_date": "",
+      "seller": "Knight, Huffman and Moore",
+      "buyer_name": "",
+      "buyer_address": "",
+      "buyer_phone": "",
+      "buyer_email": "",
+      "buyer_website": "",
+      "total": "470.74 $"
+    },
+    "source": "https://huggingface.co/datasets/mathieu1256/FATURA2-invoices/viewer/default/train?row=6449"
+  }
+}
